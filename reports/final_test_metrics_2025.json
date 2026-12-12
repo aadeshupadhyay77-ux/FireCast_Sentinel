@@ -1,0 +1,30 @@
+[
+    {
+        "model": "RandomForest",
+        "threshold_from_2024_validation": 0.15440718138531437,
+        "test_average_precision": 0.07002020260445654,
+        "test_roc_auc": 0.7870932396845929,
+        "test_brier_score": 0.02441004635725581,
+        "test_precision": 0.06997268333683547,
+        "test_recall": 0.3588362068965517,
+        "test_f1": 0.11710919641287146,
+        "true_positives": 666,
+        "false_positives": 8852,
+        "false_negatives": 1190,
+        "true_negatives": 78936
+    },
+    {
+        "model": "LogisticRegression",
+        "threshold_from_2024_validation": 0.7126090845282467,
+        "test_average_precision": 0.08297266494052066,
+        "test_roc_auc": 0.799133704797058,
+        "test_brier_score": 0.18699888715563626,
+        "test_precision": 0.09060955518945635,
+        "test_recall": 0.41487068965517243,
+        "test_f1": 0.14873478848754104,
+        "true_positives": 770,
+        "false_positives": 7728,
+        "false_negatives": 1086,
+        "true_negatives": 80060
+    }
+]
