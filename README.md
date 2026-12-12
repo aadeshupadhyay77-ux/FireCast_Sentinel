@@ -217,3 +217,10 @@ FireCast-Sentinel/
 
 [FireCast Sentinel](https://github.com/aadeshupadhyay77-ux/FireCast_Sentinel)
 
+
+## Application Preview
+
+### Overview Dashboard
+
+![FireCast Sentinel Overview](docs/screenshots/overview.png)
+
