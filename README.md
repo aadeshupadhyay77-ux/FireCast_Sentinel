@@ -209,3 +209,27 @@ FireCast-Sentinel/
 
 ![FireCast Sentinel Overview](docs/screenshots/overview.png)
 
+
+## Automated Testing
+
+FireCast Sentinel includes automated API and authentication tests using Pytest.
+
+### Run Tests
+
+Run the following command from the project root:
+
+    python -m pytest tests/ -v
+
+### Test Coverage
+
+| Test | Purpose |
+|---|---|
+| Root Endpoint | Verify API availability |
+| Health Endpoint | Check API and ML model status |
+| User Registration | Verify account creation |
+| Invalid Login | Verify authentication failure |
+| Protected User Route | Verify JWT authentication |
+| Protected Prediction Route | Reject unauthenticated requests |
+| Prediction Validation | Reject negative wind speed |
+
+**Latest Test Result:** 7 passed.
