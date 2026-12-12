@@ -276,3 +276,107 @@ universal statistical significance tests.
 - `reports/feature_drift_by_year.csv`
 - `reports/feature_psi_2023_vs_2025.csv`
 
+
+---
+
+## Final Model Evaluation — 2025 Unseen Test Set
+
+Models were trained using 2023 data, evaluated on 2024 validation
+data, and tested on unseen 2025 data.
+
+Decision thresholds were selected using 2024 validation data and
+were not tuned on the 2025 test set.
+
+### Model Comparison
+
+| Metric | Random Forest | Logistic Regression |
+|---|---:|---:|
+| Average Precision | 0.0700 | 0.0830 |
+| ROC-AUC | 0.7871 | 0.7991 |
+| Brier Score | 0.0244 | 0.1870 |
+| Precision | 0.0700 | 0.0906 |
+| Recall | 0.3588 | 0.4149 |
+| F1 Score | 0.1171 | 0.1487 |
+
+### Model Selection
+
+Logistic Regression is retained as the current experimental
+classification model because it achieved better Average Precision,
+ROC-AUC, precision, recall, and F1 on the unseen 2025 test set.
+
+Random Forest achieved a lower Brier Score. However, the 2025 test
+positive prevalence was approximately 2.07%, corresponding to a
+descriptive constant-prevalence Brier reference of approximately
+0.0203.
+
+Both models had higher Brier scores than this reference. This
+indicates that their probability estimates are not sufficiently
+calibrated.
+
+The constant-prevalence reference uses the observed test prevalence
+and is not a deployable forecasting baseline.
+
+**Important:** Model outputs are experimental, uncalibrated scores,
+not actual fire probabilities.
+
+### Evaluation Artifacts
+
+- `scripts/evaluate_test_2025.py`
+- `reports/final_test_metrics_2025.json`
+- `reports/final_model_evaluation.md`
+
+---
+
+## FIRMS Detection Anomaly Investigation — April–May 2024
+
+An investigation of the raw NASA FIRMS VIIRS records identified
+an unusually high number of detections during April and May 2024.
+
+### Monthly Raw Detection Counts
+
+| Year | April | May |
+|---|---:|---:|
+| 2023 | 2,850 | 1,838 |
+| 2024 | 14,812 | 9,670 |
+| 2025 | 3,859 | 1,733 |
+
+April and May 2024 recorded approximately five times as many
+detections as the corresponding months in 2023.
+
+### Investigation Findings
+
+- The increase is present in the original raw FIRMS records.
+- Both morning and evening acquisition windows show elevated counts.
+- Multiple dates recorded unusually high detection counts.
+- The increase was not limited to a few isolated approximate
+  geographic locations.
+- Satellite and instrument identifiers remained consistent in
+  the inspected records.
+- FRP median and confidence distributions did not reveal an
+  obvious explanation for the increase.
+
+### Interpretation and Limitations
+
+The investigation confirms a source-level detection anomaly in
+the available dataset. However, its exact environmental, operational,
+or data-source cause has not been established.
+
+FIRMS detections represent satellite-observed thermal anomalies,
+not independently confirmed forest-fire incidents. Therefore,
+the observed increase must not be interpreted as proof that actual
+forest-fire incidence increased by the same proportion.
+
+This anomaly may affect target distribution and model
+generalization across years.
+
+### Investigation Artifacts
+
+- `scripts/analyze_target_drift.py`
+- `scripts/analyze_firms_daily.py`
+- `scripts/audit_satellite_distribution.py`
+- `scripts/audit_frp_confidence.py`
+- `scripts/compare_acquisition_passes.py`
+- `scripts/audit_daily_coverage.py`
+- `scripts/inspect_2024_spike_days.py`
+- `reports/firms_anomaly_investigation.md`
+
