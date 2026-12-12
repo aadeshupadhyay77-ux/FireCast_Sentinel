@@ -1,3 +1,4 @@
+import { API_URL } from "../config";
 import {
   createContext,
   useContext,
@@ -6,7 +7,7 @@ import {
   type ReactNode,
 } from "react";
 
-const API_URL = "http://127.0.0.1:8000";
+
 
 export type User = {
   id: number;

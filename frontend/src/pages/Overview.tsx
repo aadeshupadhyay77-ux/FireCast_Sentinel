@@ -1,3 +1,4 @@
+import { API_URL } from "../config";
 import { useEffect, useState } from "react";
 import {
   Activity,
@@ -55,7 +56,7 @@ export default function Overview() {
 
     const checkAPI = async () => {
       try {
-        const response = await fetch("http://127.0.0.1:8000/api/health");
+        const response = await fetch(`${API_URL}/api/health`);
         if (!response.ok) throw new Error("API unavailable");
 
         const data = await response.json();
@@ -221,7 +222,7 @@ export default function Overview() {
                     ? "Experimental prediction engine online"
                     : "Prediction service: " + apiStatus}
                 </strong>
-                <p>Logistic Regression baseline · Uncalibrated model score</p>
+                <p>Logistic Regression baseline Â· Uncalibrated model score</p>
               </div>
             </div>
           </div>
@@ -242,7 +243,7 @@ export default function Overview() {
       <WeatherAnalytics />
 
       <footer>
-        FIRECAST SENTINEL <span>·</span> ENVIRONMENTAL INTELLIGENCE
+        FIRECAST SENTINEL <span>Â·</span> ENVIRONMENTAL INTELLIGENCE
         <span className="footer-right">BUILT FOR A SAFER TOMORROW</span>
       </footer>
     </>

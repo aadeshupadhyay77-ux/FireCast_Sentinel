@@ -1,3 +1,4 @@
+import { API_URL } from "../config";
 import { useEffect, useState } from "react";
 import {
   Activity,
@@ -76,7 +77,7 @@ export default function ModelInsights() {
 
     const checkAPI = async () => {
       try {
-        const response = await fetch("http://127.0.0.1:8000/api/health");
+        const response = await fetch(`${API_URL}/api/health`);
         if (!response.ok) throw new Error("API unavailable");
 
         const data = await response.json();
@@ -167,7 +168,7 @@ export default function ModelInsights() {
           <div>
             <div className="eyebrow">MULTI-YEAR DATA FOUNDATION</div>
             <h3>Training Dataset Snapshot</h3>
-            <p>February 2023 – June 2025 · Chronologically aligned weather and target data</p>
+            <p>February 2023 â€“ June 2025 Â· Chronologically aligned weather and target data</p>
           </div>
           <span className="model-prototype-label">AUDITED</span>
         </div>

@@ -37,7 +37,7 @@ export default function RiskMap() {
       style: "https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json",
       center: [79.2, 30.1],
       zoom: 7,
-      attributionControl: true,
+      attributionControl: false,
     });
 
     map.addControl(new maplibregl.NavigationControl(), "top-right");
@@ -179,5 +179,6 @@ export default function RiskMap() {
 
   return <div ref={mapContainer} className="risk-map" />;
 }
+
 
 

@@ -87,7 +87,7 @@ export default function Login() {
         </div>
 
         <p style={{ color: "#70877a", fontSize: 11 }}>
-          FIRECAST SENTINEL · RESEARCH & ANALYTICS PLATFORM
+          FIRECAST SENTINEL Â· RESEARCH & ANALYTICS PLATFORM
         </p>
       </section>
 
@@ -232,4 +232,4 @@ export default function Login() {
       `}</style>
     </main>
   );
-}
+}

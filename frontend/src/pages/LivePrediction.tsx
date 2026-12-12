@@ -1,3 +1,4 @@
+import { API_URL } from "../config";
 import { useState, type FormEvent } from "react";
 import { useAuth } from "../context/AuthContext";
 import {
@@ -14,15 +15,15 @@ import {
 } from "lucide-react";
 
 const fields = [
-  { name: "temp_mean_c", label: "Mean Temperature", unit: "°C", value: "22" },
-  { name: "temp_max_c", label: "Maximum Temperature", unit: "°C", value: "29" },
-  { name: "temp_min_c", label: "Minimum Temperature", unit: "°C", value: "16" },
-  { name: "dewpoint_mean_c", label: "Mean Dewpoint", unit: "°C", value: "12" },
+  { name: "temp_mean_c", label: "Mean Temperature", unit: "Â°C", value: "22" },
+  { name: "temp_max_c", label: "Maximum Temperature", unit: "Â°C", value: "29" },
+  { name: "temp_min_c", label: "Minimum Temperature", unit: "Â°C", value: "16" },
+  { name: "dewpoint_mean_c", label: "Mean Dewpoint", unit: "Â°C", value: "12" },
   { name: "wind_speed_mean_ms", label: "Mean Wind Speed", unit: "m/s", value: "2.5" },
   { name: "wind_speed_max_ms", label: "Maximum Wind Speed", unit: "m/s", value: "5" },
-  { name: "soil_moisture_mean", label: "Soil Moisture", unit: "m³/m³", value: "0.2" },
+  { name: "soil_moisture_mean", label: "Soil Moisture", unit: "mÂ³/mÂ³", value: "0.2" },
   { name: "precip_mm", label: "Precipitation", unit: "mm", value: "0" },
-  { name: "solar_radiation_mj_m2", label: "Solar Radiation", unit: "MJ/m²", value: "18" },
+  { name: "solar_radiation_mj_m2", label: "Solar Radiation", unit: "MJ/mÂ²", value: "18" },
 ] as const;
 
 type PredictionResult = {
@@ -75,7 +76,7 @@ export default function LivePrediction() {
     setLoading(true);
 
     try {
-      const response = await fetch("http://127.0.0.1:8000/api/predict", {
+      const response = await fetch(`${API_URL}/api/predict`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -267,7 +268,7 @@ export default function LivePrediction() {
                 <span style={{ fontSize: 20, marginLeft: 4 }}> / 100</span>
               </div>
               <div style={{ color: "#91a69b", fontSize: 12, marginTop: 7 }}>
-                Uncalibrated model score · Not a probability
+                Uncalibrated model score Â· Not a probability
               </div>
             </div>
             <div style={{

@@ -66,7 +66,7 @@ export default function FireRiskMap() {
             </div>
             <div>
               <h3>Uttarakhand Spatial Grid</h3>
-              <p>VIIRS observations · 10 km spatial resolution</p>
+              <p>VIIRS observations Â· 10 km spatial resolution</p>
             </div>
           </div>
 
@@ -114,4 +114,4 @@ export default function FireRiskMap() {
       </div>
     </div>
   );
-}
+}
