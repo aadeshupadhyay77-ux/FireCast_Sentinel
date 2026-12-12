@@ -1,4 +1,22 @@
+# Data processing
 pandas>=2.2
+numpy>=2.0
 requests>=2.32
-python-dotenv>=1.0
 tqdm>=4.66
+
+# Backend
+fastapi>=0.167
+uvicorn>=0.56
+python-dotenv>=1.2
+
+# Machine Learning
+scikit-learn>=1.10
+joblib>=1.6
+
+# Authentication
+pwdlib[argon2]>=0.4
+PyJWT>=2.15
+
+# Testing
+pytest>=9.2
+httpx>=0.29
