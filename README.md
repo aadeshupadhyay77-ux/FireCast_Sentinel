@@ -159,58 +159,43 @@ The modeling task concerns next-day satellite fire detection within a spatial gr
 
 A positive target represents a satellite detection under the project's labeling methodology. A negative target represents the absence of a recorded detection, not proof that no fire occurred.
 
----
+--### Project Structure-
 
-## 6. Project Structure
-
-```text
 FireCast-Sentinel/
-â”‚
-â”œâ”€â”€ backend/
-â”‚   â”œâ”€â”€ routes/
-â”‚   â”‚   â”œâ”€â”€ auth.py
-â”‚   â”‚   â””â”€â”€ prediction.py
-â”‚   â”œâ”€â”€ schemas/
-â”‚   â”‚   â”œâ”€â”€ auth.py
-â”‚   â”‚   â””â”€â”€ prediction.py
-â”‚   â”œâ”€â”€ services/
-â”‚   â”‚   â”œâ”€â”€ auth_service.py
-â”‚   â”‚   â””â”€â”€ prediction_service.py
-â”‚   â”œâ”€â”€ database.py
-â”‚   â””â”€â”€ main.py
-â”‚
-â”œâ”€â”€ frontend/
-â”‚   â”œâ”€â”€ src/
-â”‚   â”‚   â”œâ”€â”€ components/
-â”‚   â”‚   â”‚   â”œâ”€â”€ auth/
-â”‚   â”‚   â”‚   â”œâ”€â”€ layout/
-â”‚   â”‚   â”‚   â””â”€â”€ map/
-â”‚   â”‚   â”œâ”€â”€ context/
-â”‚   â”‚   â”‚   â””â”€â”€ AuthContext.tsx
-â”‚   â”‚   â”œâ”€â”€ pages/
-â”‚   â”‚   â”œâ”€â”€ App.tsx
-â”‚   â”‚   â””â”€â”€ main.tsx
-â”‚   â””â”€â”€ package.json
-â”‚
-â”œâ”€â”€ data/
-â”‚   â”œâ”€â”€ raw/
-â”‚   â”œâ”€â”€ processed/
-â”‚   â””â”€â”€ external/
-â”‚
-â”œâ”€â”€ ml/
-â”‚   â”œâ”€â”€ models/
-â”‚   â””â”€â”€ artifacts/
-â”‚
-â”œâ”€â”€ notebooks/
-â”œâ”€â”€ reports/
-â”œâ”€â”€ scripts/
-â”œâ”€â”€ tests/
-â”œâ”€â”€ docs/
-â”‚
-â”œâ”€â”€ .env.example
-â”œâ”€â”€ .gitignore
-â”œâ”€â”€ requirements.txt
-â””â”€â”€ README.md
+├── backend/
+│   ├── routes/
+│   ├── schemas/
+│   ├── services/
+│   ├── database.py
+│   └── main.py
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── context/
+│   │   └── pages/
+│   ├── package.json
+│   └── vite.config.ts
+│
+├── ml/
+│   ├── models/
+│   └── artifacts/
+│
+├── data/
+├── docs/
+│   ├── analysis/
+│   └── screenshots/
+│
+├── notebooks/
+├── reports/
+├── scripts/
+├── tests/
+│
+├── .env.example
+├── .gitignore
+├── requirements.txt
+└── README.md
 
 
 ## GitHub Repository
