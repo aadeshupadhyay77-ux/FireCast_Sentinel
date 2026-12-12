@@ -1,0 +1,10 @@
+feature,psi_2023_vs_2025,interpretation
+dewpoint_mean_c,0.06215796528841305,Low distribution change
+soil_moisture_mean,0.04720037286369697,Low distribution change
+solar_radiation_mj_m2,0.04247486892687778,Low distribution change
+temp_min_c,0.03312408492527927,Low distribution change
+temp_max_c,0.0225043418650748,Low distribution change
+temp_mean_c,0.0209142770741153,Low distribution change
+precip_mm,0.011206616814971168,Low distribution change
+wind_speed_max_ms,0.009033604492320652,Low distribution change
+wind_speed_mean_ms,0.003692709081540872,Low distribution change
