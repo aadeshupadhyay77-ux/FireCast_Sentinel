@@ -233,3 +233,46 @@ Run the following command from the project root:
 | Prediction Validation | Reject negative wind speed |
 
 **Latest Test Result:** 7 passed.
+
+### Feature Drift Analysis
+
+To investigate the difference between validation and test performance, a
+year-wise weather feature distribution analysis and Population Stability
+Index (PSI) analysis were performed.
+
+**Comparison:** 2023 training data vs 2025 test data.
+
+| Feature | PSI | Interpretation |
+|---|---:|---|
+| Dewpoint Mean | 0.0622 | Low |
+| Soil Moisture Mean | 0.0472 | Low |
+| Solar Radiation | 0.0425 | Low |
+| Minimum Temperature | 0.0331 | Low |
+| Maximum Temperature | 0.0225 | Low |
+| Mean Temperature | 0.0209 | Low |
+| Precipitation | 0.0112 | Low |
+| Maximum Wind Speed | 0.0090 | Low |
+| Mean Wind Speed | 0.0037 | Low |
+
+All nine features have PSI values below 0.1, indicating relatively low
+distribution change under commonly used PSI heuristics.
+
+**Key observation:** The decline in test performance cannot be explained
+by substantial marginal weather-feature distribution changes alone.
+
+The target positive rate also changed from approximately 6.20% in 2024
+validation data to 2.07% in 2025 test data. Changes in target prevalence
+or in the relationship between environmental features and satellite
+detections may contribute to performance differences, but further
+investigation is required.
+
+PSI is a descriptive monitoring metric. Low PSI does not rule out
+concept drift, changes in feature-target relationships, or changes in
+satellite observation patterns. PSI thresholds are heuristics, not
+universal statistical significance tests.
+
+**Analysis artifacts:**
+- `scripts/analyze_feature_drift.py`
+- `reports/feature_drift_by_year.csv`
+- `reports/feature_psi_2023_vs_2025.csv`
+
